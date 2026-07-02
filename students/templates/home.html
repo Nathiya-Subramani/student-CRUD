@@ -13,6 +13,7 @@
         <tr>
             <th>Name</th>
             <th>Age</th>
+            <th>Action</th>
         </tr>
 
         {% for i in student %}
@@ -20,6 +21,10 @@
         <tr>
             <td>{{i.name}}</td>
             <td>{{i.age}}</td>
+            <td>
+                <a href="{% url 'delete' i.id %}">Delete</a>
+                <a href="{% url 'update' i.id %}">update</a>
+            </td>
         </tr>
 
         {% endfor %}

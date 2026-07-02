@@ -17,3 +17,20 @@ def create(request):
         )
         return redirect('home')
     return render(request,'create.html')
+
+def delete(request,id):
+    student = Student.objects.get(id=id)
+    student.delete()
+    return redirect('home')
+
+def update(request,id):
+    student = Student.objects.get(id=id)
+
+    if request.method =="POST":
+        student.name = request.POST['name']
+        student.age = request.POST['age']
+        student.save()
+        return redirect('home')
+    
+    return render(request,'update.html',{'student':student})
+    

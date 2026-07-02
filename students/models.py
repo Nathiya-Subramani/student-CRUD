@@ -6,4 +6,7 @@ class Student(models.Model):
     age = models.IntegerField()
 
     def __str__(self):
-        return self.name
+        result = f'{self.id}  {self.name}  {self.age}'
+        return result
+        
+    
