@@ -4,10 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student List</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            width: 500px;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .create{
+            background: green;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+        }
+
+        .delete{
+            background: red;
+            color: white;
+            padding: 5px 10px;
+            text-decoration: none;
+        }
+
+        .update{
+            background: blue;
+            color: white;
+            padding: 5px 10px;
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
     <h2>Student details</h2>
-    <a href="{% url 'create' %}">Create</a>
+    <a href="{% url 'create' %}" class="create">Create</a>
     <br><br>
     <table border ="1">
         <tr>
@@ -22,8 +55,9 @@
             <td>{{i.name}}</td>
             <td>{{i.age}}</td>
             <td>
-                <a href="{% url 'delete' i.id %}">Delete</a>
-                <a href="{% url 'update' i.id %}">update</a>
+                <a href="{% url 'delete' i.id %}" class="delete">Delete</a>
+
+                <a href="{% url 'update' i.id %}" class="update">update</a>
             </td>
         </tr>
 
