@@ -2,9 +2,17 @@ from django.shortcuts import render,redirect
 from . models import Student
 # Create your views here.
 
+import requests
+
 def home(request):
+    
+    url = "https://wttr.in/Mumbai?format=j1"
+
+    response = requests.get(url)
+    weather = response.json()
+
     student = Student.objects.all()
-    return render(request,'home.html',{'student':student})
+    return render(request,'home.html',{'student':student, 'weather': weather })
 
 def create(request):
     if request.method == "POST":

@@ -39,6 +39,27 @@
     </style>
 </head>
 <body>
+
+    <div style="position: absolute; top: 10px; right: 10px;">
+
+        <div style="
+            background-color: rgb(45, 45, 255); 
+            color: white; padding: 10px 10px;
+            border-radius: 5px;">
+
+            <div style="display: flex; flex-direction: row; gap: 10px;">
+                <img style="border-radius: 5px;" src="https://cdn.worldweatheronline.com/images/wsymbols01_png_64/wsymbol_0009_light_rain_showers.png">
+                <h3> {{ weather.current_condition.0.temp_C }} ({{  weather.current_condition.0.FeelsLikeC  }}) °C</h3>
+            </div>
+
+            <hr>
+
+            <h4>  {{ weather.current_condition.0.weatherDesc.0.value }} </h4>
+            <h5> {{ weather.nearest_area.0.areaName.0.value }} </h5>
+        </div>
+
+    </div>
+
     <h2>Student details</h2>
     <a href="{% url 'create' %}" class="create">Create</a>
     <br><br>
