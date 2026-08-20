@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "students.apps.StudentsConfig",
     "employee.apps.EmployeeConfig",
+    "rest_framework"
 ]
 
 MIDDLEWARE = [
