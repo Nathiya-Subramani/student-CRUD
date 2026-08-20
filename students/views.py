@@ -6,13 +6,18 @@ import requests
 
 def home(request):
     
-    url = "https://wttr.in/Mumbai?format=j1"
+    error = ""
+    weather = ""
 
-    response = requests.get(url)
-    weather = response.json()
+    try:
+        url = "https://wttr.in/Mumbai?format=j1"
+        response = requests.get(url)
+        weather = response.json()
+    except:
+        error = "Weather data not available"
 
     student = Student.objects.all()
-    return render(request,'home.html',{'student':student, 'weather': weather })
+    return render(request,'home.html',{'student':student, 'weather': weather, "error": error })
 
 def create(request):
     if request.method == "POST":
